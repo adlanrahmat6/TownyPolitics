@@ -1,0 +1,23 @@
+prefix:
+  politics: "&b[Politics]"
+  election: "&b[Election]"
+  government: "&b[Government]"
+  legislature: "&b[Legislature]"
+  chronicle: "&b[Chronicle]"
+
+party:
+  created: "&aParty &e{party} &acreated."
+  joined: "&aYou joined &e{party}&a."
+  left: "&aYou left &e{party}&a."
+  dissolved: "&aParty &e{party} &adissolved."
+
+election:
+  begun: "&eLeadership elections have begun!"
+  candidate_registered: "&aYou registered as a candidate."
+  tie_runoff: "&eThe election tied. A runoff has begun."
+  winner: "&a{candidate} won the election with {votes} votes."
+
+legislature:
+  bill_proposed: "&aBill &e{bill} &aproposed."
+  bill_passed: "&aBill &e{bill} &apassed."
+  bill_failed: "&cBill &e{bill} &afailed."

@@ -1,4 +1,6 @@
 # TownyPolitics
+
+TownyPolitics 1.12.0 adds nation-level political systems and server-wide world systems to Towny servers.
 ---
 
 ##  Overview
@@ -161,6 +163,32 @@ Most political actions are governed automatically by Towny roles (**Nation Leade
 | `townypolitics.monument` | `true` | Build national monuments via `/monument` (Requires Towny **Nation Leader**) |
 | `townypolitics.ideologyevent` | `true` | Trigger ideology-scaled events via `/ideologyevent` (Requires **OP**) |
 | `townypolitics.admin` | `op` | Full administrative access across all TownyPolitics commands |
+
+## Configuration
+
+The plugin creates `config.yml` and `messages.yml` in its data folder. Ranked voting is enabled by default and can be changed through `elections.ranked-voting`. Backups are stored in `plugins/TownyPolitics/backups/` and the newest 10 backups are retained by default.
+
+### Per-Ideology Configuration
+
+The `ideology-config:` section allows per-ideology tuning of:
+- **Cost multipliers**: propaganda, scandal investigation, exile/defection, holidays, monuments
+- **Election interval**: days between elections
+- **Max laws**: maximum active national laws
+- **Spy costs & success**: recruit cost multiplier, mission success bonus
+- **Base stability**: starting stability value for nations of this ideology
+
+Example:
+```yaml
+ideology-config:
+  COMMUNISM:
+    propaganda-cost-multiplier: 0.8
+    election-interval-days: 30
+    max-laws: 15
+    spy-recruit-cost-multiplier: 0.8
+    spy-mission-success-bonus: 0.05
+    stability-base: 70.0
+  # ... other ideologies
+```
 -----------------------------Requirements & Compatibility-----------------------------------
 
 * **Server Software:** Paper / Purpur **1.21+ & 26.1+** (Tested on **Paper 26.1.2**)
@@ -171,4 +199,4 @@ Most political actions are governed automatically by Towny roles (**Nation Leade
 --------------------------------------Important---------------------------------------------
 
 Note: This is an independent, unofficial third-party addon built for Towny. It is not affiliated with, endorsed by, or maintained by the TownyAdvanced team.
-
+TownyPolitics is mantained NOT under TownyAdvanced, but by its authors.

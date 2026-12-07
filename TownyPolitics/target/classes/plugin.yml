@@ -1,0 +1,139 @@
+name: TownyPolitics
+version: 1.12.0
+authors: [Adlan]
+main: com.custom.townypolitics.TownyPolitics
+api-version: '1.21'
+depend: [Towny]
+softdepend: [SiegeWar, QuickShop, QuickShop-Hikari, ChestShop, PlaceholderAPI]
+description: "Adds Rules GUIs, 3-Wing Ideologies, Sub-Ideologies, Stability, Civil Wars, Provinces, Treaties, Laws, World Congress (UN), 3D Sub-Plots, Chronicle, Referendums, Martial Law, Trade Routes, Conquest, Province Projects, Townblock Zoning & Sales, Town Council & Budget, War Score, Server Seasons, Global Events, World Wonders, Embassies, Spies, Market, Infrastructure, Transport, National Capital Projects, Alliances & Federations, Conscription & Mobilization, Customs Tariffs, Trade Blocs, Propaganda, Scandals, Exile & Defection, Holidays & Zoning Laws."
+
+commands:
+  townrules:
+    description: View or edit town rules
+    aliases: [trules]
+  nationrules:
+    description: View or edit nation rules
+    aliases: [nrules]
+  ideology:
+    description: View or select your nation ideology and sub-ideology
+    aliases: [nideology]
+  nationvote:
+    description: Vote in your nation's election
+    aliases: [nvote]
+  electionterm:
+    description: One-time setting for your nation's election interval in days
+    aliases: [setelectiondays]
+  vassal:
+    description: Manage nation vassals and puppet states
+    aliases: [puppet]
+  embargo:
+    description: Place or lift trade sanctions on rival nations
+    aliases: [sanction]
+  stability:
+    description: View nation stability and vote Approve or Disapprove
+    aliases: [approval, loyalty]
+  province:
+    description: Create, view, tax, or consent to nation provinces
+    aliases: [prov]
+  treaty:
+    description: Propose and sign binding diplomatic treaties
+    aliases: [diplomacy, pact]
+  laws:
+    description: Open the National Laws and Martial Law GUI
+    aliases: [nationlaws, decree]
+  subplot:
+    description: Create, manage, visualize, and claim multi-chunk 3D sub-plots
+    aliases: [sp, apartment]
+  chronicle:
+    description: View the World Chronicle history archive or print a newspaper book
+    aliases: [newspaper, history]
+  congress:
+    description: Open the World Congress GUI, warp to the UN HQ, or vote in-person
+    aliases: [un, worldcongress]
+  politics:
+    description: Manage political parties, cabinet roles, elections, and legislatures
+    aliases: [party, government]
+  townypolitics:
+    description: List TownyPolitics commands and access administration tools
+    aliases: [tphelp]
+    permission: townypolitics.use
+  referendum:
+    description: Call, vote on, or conclude nation referendums
+    aliases: [ref, vote]
+  martiallaw:
+    description: Declare or lift martial law
+    aliases: [ml]
+  trade:
+    description: Establish and manage trade routes between nations
+    aliases: [traderoute]
+  conquest:
+    description: Occupy or liberate rival nations
+    aliases: [occupy, liberate]
+  townblock:
+    description: Manage your townblock (zone, sell, buy, rent, improve)
+    aliases: [tb, plot]
+  war:
+    description: Declare, end, or view war status
+    aliases: [declarewar, endwar]
+  season:
+    description: View or manage server seasons (admin)
+    aliases: [seasons]
+  event:
+    description: View or manage global events (admin)
+    aliases: [globalevent]
+  wonder:
+    description: View, contribute to, or manage world wonders
+    aliases: [wonders]
+  embassy:
+    description: Build and manage embassies between nations
+    aliases: [embassies]
+  spy:
+    description: Recruit and manage spies for espionage missions
+    aliases: [espionage]
+  market:
+    description: Buy and sell items on the server-wide market
+    aliases: [tradepost]
+  infrastructure:
+    description: Build railways, roads, and bridges for trade bonuses
+    aliases: [infra]
+  transport:
+    description: Build and use teleport pads and fast travel
+    aliases: [teleport, travel]
+  capital:
+    description: Build and manage national capital projects
+    aliases: [capitalproject]
+  alliance:
+    description: Create and manage diplomatic alliances between nations
+    aliases: [federation]
+  draft:
+    description: Mobilize and demobilize conscripts for war
+    aliases: [conscription]
+  customs:
+    description: Set and manage import/export tariffs on nations
+    aliases: [tariff]
+  tradebloc:
+    description: Create and manage free-trade blocs between nations
+    aliases: [bloc]
+  propaganda:
+    description: Launch and manage propaganda campaigns against rival nations
+    aliases: [prop]
+  investigate:
+    description: Investigate rival nations for scandals and uncover corruption
+    aliases: [scandal]
+  zonelaws:
+    description: Set town zoning laws and plot-use restrictions
+    aliases: [zoning]
+  exile:
+    description: Exile players from your nation or defect to another nation
+    aliases: [defect]
+  holiday:
+    description: Declare national holidays with various effects
+    aliases: [fest]
+
+permissions:
+  townypolitics.use:
+    description: View the TownyPolitics command index
+    default: true
+  townypolitics.admin:
+    description: Use TownyPolitics administration commands
+    default: op

@@ -1,0 +1,541 @@
+default-ideology: "NONE"
+
+plugin:
+  version: "1.12.0"
+  messages-file: "messages.yml"
+
+elections:
+  default-interval-days: 30
+  min-allowed-days: 7
+  max-allowed-days: 90
+  voting-duration-hours: 24
+  minimum-residents: 2
+  candidate-registration: true
+  runoff-on-tie: true
+  ranked-voting: true
+
+stability:
+  base-stability: 75.0
+  warning-threshold: 50.0
+  warning-deposit-tax-percent: 20.0
+  critical-threshold: 25.0
+  critical-deposit-tax-percent: 50.0
+  civil-war-threshold: 10.0
+  approve-vote-bonus: 2.0
+  disapprove-vote-bonus: -2.0
+
+politics:
+  max-parties-per-nation: 8
+  max-candidates-per-election: 12
+  max-legislature-seats: 50
+  max-manifesto-length: 200
+
+backups:
+  enabled: true
+  keep-count: 10
+
+laws:
+  max-active-peace: 1
+  max-active-war: 2
+
+provinces:
+  max-tax-percent: 50.0
+
+subplots:
+  default-rent-hours: 24
+  visualizer-seconds: 30
+
+chronicle:
+  max-stored-entries: 100
+
+congress:
+  default-interval-days: 7
+  default-voting-duration-minutes: 1440
+
+announcements:
+  enabled: true
+
+ideologies:
+  fascism:
+    eligible-ranks:
+      - "private"
+      - "sergeant"
+      - "lieutenant"
+      - "major"
+      - "colonel"
+      - "general"
+
+vassalage:
+  daily-tribute-percent: 15.0
+  block-independent-wars: true
+
+embargoes:
+  block-chest-shops: true
+  block-spawns-and-teleports: true
+  enforce-in-allied-territory: true
+
+rules:
+  max-rules-per-region: 27
+  max-rule-length: 120
+
+sub-ideology:
+  switch-cost: 500.0
+  switch-cooldown-days: 7
+
+referendum:
+  min-duration-hours: 1
+  max-duration-hours: 168
+  default-pass-threshold: 50.0
+
+martial-law:
+  min-duration-hours: 1
+  max-duration-hours: 720
+
+trade:
+  min-volume: 1.0
+  max-volume: 1000.0
+
+conquest:
+  occupation-tax-percent: 25.0
+
+province:
+  project-min-cost: 0.0
+  specialization-change-term-days: 30
+  treasury-tax-share: 0.10
+
+plot:
+  zone-types: [RESIDENTIAL, COMMERCIAL, INDUSTRIAL, AGRICULTURAL, GOVERNMENT]
+  improvements: [PAVED_ROAD, STREET_LIGHTING, FENCING, DRAINAGE]
+  decay-days: 30
+  max-audit-entries: 50
+
+town:
+  council-roles: [SHERIFF, TREASURER, CLERK, BUILDER]
+  budget-categories: [INFRASTRUCTURE, DEFENSE, PUBLIC_WORKS, EMERGENCY]
+
+war:
+  score-decay-per-day: 5.0
+  max-war-score: 1000.0
+
+seasons:
+  enabled: true
+  spring-days: 30
+  summer-days: 30
+  autumn-days: 30
+  winter-days: 30
+
+global-events:
+  enabled: true
+  max-duration-hours: 720
+
+wonders:
+  enabled: true
+  great-library-target: 50000.0
+  colossus-target: 75000.0
+  internet-target: 100000.0
+  space-elevator-target: 150000.0
+
+embassy:
+  build-cost: 10000.0
+
+spy:
+  recruit-cost-initiate: 5000
+  recruit-cost-agent: 15000
+  recruit-cost-master: 50000
+  max-spies-per-nation: 5
+  cooldown-initiate-minutes: 60
+  cooldown-agent-minutes: 30
+  cooldown-master-minutes: 10
+
+market:
+  fee-percent: 5.0
+  max-listings-per-player: 10
+
+infrastructure:
+  railway-cost: 50000.0
+  road-cost: 10000.0
+  bridge-cost: 25000.0
+
+transport:
+  teleport-pad-cost: 25000.0
+  fast-travel-cost: 50000.0
+  teleport-cooldown-seconds: 300
+
+capital:
+  national-bank-target: 75000.0
+  war-academy-target: 100000.0
+  grand-bazaar-target: 125000.0
+  monument-target: 50000.0
+  intelligence-bureau-target: 90000.0
+
+alliance:
+  create-cost: 25000.0
+  max-members: 10
+
+conscription:
+  max-conscripts-per-nation: 50
+  mobilization-duration-days: 7
+  daily-upkeep-per-conscript: 50
+  combat-damage-bonus-percent: 15.0
+
+customs:
+  max-tariff-rate-percent: 50.0
+
+tradebloc:
+  create-cost: 50000.0
+  max-members: 15
+  trade-bonus-percent: 15.0
+
+propaganda:
+  campaign-duration-days: 3
+  cost-boost-stability: 25000.0
+  cost-reduce-stability: 50000.0
+  cost-interfere-election: 75000.0
+  stability-impact-boost: 10.0
+  stability-impact-reduce: -10.0
+
+scandal:
+  investigate-cost: 10000.0
+  suppress-cost: 20000.0
+  duration-days: 7
+  corruption-stability-impact: -15.0
+  election-fraud-stability-impact: -20.0
+  embezzlement-stability-impact: -10.0
+  abuse-of-power-stability-impact: -12.0
+
+exile:
+  default-duration-days: 30
+  defect-cooldown-days: 7
+  defect-cost: 10000.0
+
+holiday:
+  duration-days: 1
+  cost-stability-boost: 30000.0
+  cost-upkeep-reduction: 40000.0
+  cost-celebration: 20000.0
+  stability-boost-amount: 10.0
+  upkeep-reduction-percent: 25.0
+  max-holidays-per-term: 3
+
+zoning:
+  zone-types: [RESIDENTIAL, COMMERCIAL, INDUSTRIAL, AGRICULTURAL, GOVERNMENT]
+  restriction-types: [BUILD_MATERIAL, PLOT_USAGE, MAX_HEIGHT, MIN_LOT_SIZE]
+
+discordsrv:
+  enabled: false
+  channel-id: "world-news"
+  post-chronicle-events: true
+  event-categories:
+    - "founding"
+    - "fall"
+    - "war"
+    - "civil war"
+    - "election"
+    - "wonder"
+    - "province"
+    - "government"
+    - "politics"
+  embed-color: 0x3498DB
+  include-timestamp: true
+
+dynmap:
+  enabled: false
+  show-provinces: true
+  show-embassies: true
+  show-trade-routes: true
+  show-infrastructure: true
+  show-capital-projects: true
+  show-world-wonders: true
+  show-nation-borders: false
+
+mapbridge:
+  enabled: false
+  show-provinces: true
+  show-embassies: true
+  show-trade-routes: true
+  show-infrastructure: true
+  show-capital-projects: true
+  show-world-wonders: true
+  show-nation-borders: false
+
+national-monuments:
+  enabled: false
+  types:
+    STATUE_OF_LIBERTY: true
+    WAR_MEMORIAL: true
+    GRAND_UNIVERSITY: true
+    CENTRAL_BANK: true
+    SUPREME_COURT: true
+    OLYMPIC_STADIUM: true
+    INTERNATIONAL_AIRPORT: true
+    SPACE_PORT: true
+  costs:
+    STATUE_OF_LIBERTY: 50000.0
+    WAR_MEMORIAL: 75000.0
+    GRAND_UNIVERSITY: 100000.0
+    CENTRAL_BANK: 125000.0
+    SUPREME_COURT: 75000.0
+    OLYMPIC_STADIUM: 60000.0
+    INTERNATIONAL_AIRPORT: 150000.0
+    SPACE_PORT: 200000.0
+
+ideology-events:
+  enabled: false
+  types:
+    LEFT_REVOLUTION: true
+    CENTRAL_REFORMS: true
+    RIGHT_MILITARIZATION: true
+    GLOBAL_DEPRESSION: true
+    TECHNOLOGICAL_BOOM: true
+    CULTURAL_RENAISSANCE: true
+  multipliers:
+    # Left wing
+    COMMUNISM_LEFT_REVOLUTION: 1.5
+    SOCIALISM_LEFT_REVOLUTION: 1.3
+    ANARCHISM_LEFT_REVOLUTION: 1.8
+    COMMUNISM_CENTRAL_REFORMS: 0.5
+    SOCIALISM_CENTRAL_REFORMS: 0.7
+    ANARCHISM_CENTRAL_REFORMS: 0.3
+    COMMUNISM_RIGHT_MILITARIZATION: 0.3
+    SOCIALISM_RIGHT_MILITARIZATION: 0.5
+    ANARCHISM_RIGHT_MILITARIZATION: 0.2
+    
+    # Center wing
+    DEMOCRACY_LEFT_REVOLUTION: 0.7
+    LIBERALISM_LEFT_REVOLUTION: 0.8
+    REPUBLIC_LEFT_REVOLUTION: 0.6
+    DEMOCRACY_CENTRAL_REFORMS: 1.5
+    LIBERALISM_CENTRAL_REFORMS: 1.4
+    REPUBLIC_CENTRAL_REFORMS: 1.6
+    DEMOCRACY_RIGHT_MILITARIZATION: 0.8
+    LIBERALISM_RIGHT_MILITARIZATION: 0.7
+    REPUBLIC_RIGHT_MILITARIZATION: 0.9
+    
+    # Right wing
+    ULTRASNATIONALISM_LEFT_REVOLUTION: 0.3
+    FASCISM_LEFT_REVOLUTION: 0.2
+    CONSERVATISM_LEFT_REVOLUTION: 0.4
+    ULTRASNATIONALISM_CENTRAL_REFORMS: 0.6
+    FASCISM_CENTRAL_REFORMS: 0.5
+    CONSERVATISM_CENTRAL_REFORMS: 0.7
+    ULTRASNATIONALISM_RIGHT_MILITARIZATION: 1.5
+    FASCISM_RIGHT_MILITARIZATION: 1.4
+    CONSERVATISM_RIGHT_MILITARIZATION: 1.6
+    
+    # Global Depression
+    COMMUNISM_GLOBAL_DEPRESSION: 1.4
+    SOCIALISM_GLOBAL_DEPRESSION: 1.2
+    ANARCHISM_GLOBAL_DEPRESSION: 1.6
+    DEMOCRACY_GLOBAL_DEPRESSION: 1.0
+    LIBERALISM_GLOBAL_DEPRESSION: 1.1
+    REPUBLIC_GLOBAL_DEPRESSION: 0.9
+    ULTRASNATIONALISM_GLOBAL_DEPRESSION: 0.8
+    FASCISM_GLOBAL_DEPRESSION: 0.7
+    CONSERVATISM_GLOBAL_DEPRESSION: 0.9
+    
+    # Technological Boom
+    COMMUNISM_TECHNOLOGICAL_BOOM: 1.2
+    SOCIALISM_TECHNOLOGICAL_BOOM: 1.3
+    ANARCHISM_TECHNOLOGICAL_BOOM: 1.0
+    DEMOCRACY_TECHNOLOGICAL_BOOM: 1.5
+    LIBERALISM_TECHNOLOGICAL_BOOM: 1.6
+    REPUBLIC_TECHNOLOGICAL_BOOM: 1.4
+    ULTRASNATIONALISM_TECHNOLOGICAL_BOOM: 0.9
+    FASCISM_TECHNOLOGICAL_BOOM: 0.8
+    CONSERVATISM_TECHNOLOGICAL_BOOM: 1.0
+    
+    # Cultural Renaissance
+    COMMUNISM_CULTURAL_RENAISSANCE: 1.5
+    SOCIALISM_CULTURAL_RENAISSANCE: 1.4
+    ANARCHISM_CULTURAL_RENAISSANCE: 1.6
+    DEMOCRACY_CULTURAL_RENAISSANCE: 1.2
+    LIBERALISM_CULTURAL_RENAISSANCE: 1.3
+    REPUBLIC_CULTURAL_RENAISSANCE: 1.1
+    ULTRASNATIONALISM_CULTURAL_RENAISSANCE: 0.8
+    FASCISM_CULTURAL_RENAISSANCE: 0.7
+    CONSERVATISM_CULTURAL_RENAISSANCE: 0.9
+
+# Per-ideology configuration (costs, cooldowns, multipliers)
+ideology-config:
+  # Left wing
+  COMMUNISM:
+    propaganda-cost-multiplier: 0.8
+    scandal-investigate-cost-multiplier: 0.9
+    exile-defect-cost-multiplier: 1.2
+    holiday-cost-multiplier: 0.9
+    monument-cost-multiplier: 0.8
+    election-interval-days: 30
+    max-laws: 15
+    spy-recruit-cost-multiplier: 0.8
+    spy-mission-success-bonus: 0.05
+    stability-base: 70.0
+    
+  SOCIALISM:
+    propaganda-cost-multiplier: 0.9
+    scandal-investigate-cost-multiplier: 1.0
+    exile-defect-cost-multiplier: 1.1
+    holiday-cost-multiplier: 1.0
+    monument-cost-multiplier: 0.9
+    election-interval-days: 30
+    max-laws: 12
+    spy-recruit-cost-multiplier: 0.9
+    spy-mission-success-bonus: 0.03
+    stability-base: 75.0
+    
+  ANARCHISM:
+    propaganda-cost-multiplier: 1.2
+    scandal-investigate-cost-multiplier: 1.1
+    exile-defect-cost-multiplier: 0.8
+    holiday-cost-multiplier: 1.2
+    monument-cost-multiplier: 1.1
+    election-interval-days: 14
+    max-laws: 8
+    spy-recruit-cost-multiplier: 1.1
+    spy-mission-success-bonus: -0.05
+    stability-base: 65.0
+  
+  # Center wing
+  DEMOCRACY:
+    propaganda-cost-multiplier: 1.0
+    scandal-investigate-cost-multiplier: 0.9
+    exile-defect-cost-multiplier: 1.0
+    holiday-cost-multiplier: 1.0
+    monument-cost-multiplier: 1.0
+    election-interval-days: 30
+    max-laws: 12
+    spy-recruit-cost-multiplier: 1.0
+    spy-mission-success-bonus: 0.0
+    stability-base: 80.0
+    
+  LIBERALISM:
+    propaganda-cost-multiplier: 1.1
+    scandal-investigate-cost-multiplier: 1.1
+    exile-defect-cost-multiplier: 1.0
+    holiday-cost-multiplier: 1.0
+    monument-cost-multiplier: 1.0
+    election-interval-days: 30
+    max-laws: 10
+    spy-recruit-cost-multiplier: 1.0
+    spy-mission-success-bonus: 0.02
+    stability-base: 78.0
+    
+  REPUBLIC:
+    propaganda-cost-multiplier: 1.0
+    scandal-investigate-cost-multiplier: 1.0
+    exile-defect-cost-multiplier: 1.0
+    holiday-cost-multiplier: 1.0
+    monument-cost-multiplier: 1.0
+    election-interval-days: 30
+    max-laws: 10
+    spy-recruit-cost-multiplier: 1.0
+    spy-mission-success-bonus: 0.0
+    stability-base: 77.0
+  
+  # Right wing
+  ULTRASNATIONALISM:
+    propaganda-cost-multiplier: 1.2
+    scandal-investigate-cost-multiplier: 0.8
+    exile-defect-cost-multiplier: 0.7
+    holiday-cost-multiplier: 0.8
+    monument-cost-multiplier: 0.8
+    election-interval-days: 60
+    max-laws: 15
+    spy-recruit-cost-multiplier: 0.7
+    spy-mission-success-bonus: 0.05
+    stability-base: 85.0
+    
+  FASCISM:
+    propaganda-cost-multiplier: 1.1
+    scandal-investigate-cost-multiplier: 0.8
+    exile-defect-cost-multiplier: 0.7
+    holiday-cost-multiplier: 0.8
+    monument-cost-multiplier: 0.8
+    election-interval-days: 90
+    max-laws: 15
+    spy-recruit-cost-multiplier: 0.7
+    spy-mission-success-bonus: 0.08
+    stability-base: 88.0
+    
+  CONSERVATISM:
+    propaganda-cost-multiplier: 1.0
+    scandal-investigate-cost-multiplier: 1.0
+    exile-defect-cost-multiplier: 0.9
+    holiday-cost-multiplier: 0.9
+    monument-cost-multiplier: 0.9
+    election-interval-days: 45
+    max-laws: 12
+    spy-recruit-cost-multiplier: 0.9
+    spy-mission-success-bonus: 0.03
+    stability-base: 82.0
+
+siegewar:
+  enabled: false
+  attacker-win-bonus: 5.0
+  defender-loss-penalty: -10.0
+  attacker-loss-penalty: -5.0
+  defender-win-bonus: 5.0
+  log-events: true
+
+notifications:
+  enabled: false
+  queue-process-interval-ticks: 20
+  # Default delivery methods per notification type
+  election-started:
+    methods: [CHAT, TITLE]
+  election-ended:
+    methods: [CHAT, TITLE]
+  siege-started:
+    methods: [CHAT, ACTION_BAR]
+  siege-ended:
+    methods: [CHAT, TITLE]
+  war-declared:
+    methods: [CHAT, TITLE]
+  war-ended:
+    methods: [CHAT, TITLE]
+  propaganda-launched:
+    methods: [CHAT, ACTION_BAR]
+  scandal-uncovered:
+    methods: [CHAT, TITLE]
+  holiday-declared:
+    methods: [CHAT, TITLE]
+  exile-issued:
+    methods: [CHAT, TITLE]
+  defect-attempt:
+    methods: [CHAT]
+  monument-built:
+    methods: [CHAT, TITLE]
+  ideology-event:
+    methods: [CHAT, TITLE]
+  stability-warning:
+    methods: [ACTION_BAR]
+  stability-critical:
+    methods: [TITLE, ACTION_BAR]
+  civil-war-triggered:
+    methods: [CHAT, TITLE, BOSS_BAR]
+  global-event-started:
+    methods: [CHAT, TITLE]
+  global-event-ended:
+    methods: [CHAT, TITLE]
+  wonder-completed:
+    methods: [CHAT, TITLE]
+  # Nation-specific overrides (example)
+  # nation-overrides:
+  #   "MyNation":
+  #     election-started:
+  #       methods: [CHAT]
+  #     stability-warning:
+  #       methods: [TITLE, ACTION_BAR]
+
+economy-hooks:
+  enabled: false
+  hook-quickshop: true
+  hook-chestshop: true
+  embargo-block-multiplier: 0.0
+  tariff-fee-percent: 0.0
+
+map-bridge:
+  enabled: false
+  dynmap: true
+  bluemap: true
+  squaremap: true
+  pl3xmap: true
