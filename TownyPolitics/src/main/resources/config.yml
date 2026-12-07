@@ -1,7 +1,7 @@
 default-ideology: "NONE"
 
 plugin:
-  version: "1.8.0"
+  version: "1.12.0"
   messages-file: "messages.yml"
 
 elections:
