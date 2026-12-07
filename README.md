@@ -1,6 +1,11 @@
 # TownyPolitics
 
 TownyPolitics 1.12.0 adds nation-level political systems and server-wide world systems to Towny servers.
+---
+
+##  Overview
+
+**TownyPolitics** transforms Towny nations and towns into living political ecosystems. From 3-wing political ideologies and democratic elections to multi-chunk 3D apartments, provincial governors, binding diplomatic treaties, and automated SiegeWar civil wars, this addon gives server communities deep peacetime and wartime governance.
 
 -----------------------------------Main Features---------------------------------------------
 
@@ -184,3 +189,14 @@ ideology-config:
     stability-base: 70.0
   # ... other ideologies
 ```
+-----------------------------Requirements & Compatibility-----------------------------------
+
+* **Server Software:** Paper / Purpur **1.21+ & 26.1+** (Tested on **Paper 26.1.2**)
+* **Java Version:** Java **21+**
+* **Required Dependency:** [Towny](https://modrinth.com) (`0.103.2.0+`)
+* **Optional Integrations:** SiegeWar, Vault, QuickShop-Hikari, ChestShop
+
+--------------------------------------Important---------------------------------------------
+
+Note: This is an independent, unofficial third-party addon built for Towny. It is not affiliated with, endorsed by, or maintained by the TownyAdvanced team.
+TownyPolitics is mantained NOT under TownyAdvanced, but by its authors.
