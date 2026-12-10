@@ -1,5 +1,19 @@
 # TownyPolitics Changelog
 
+## [1.14.0] — Feudal Vassals, Cabinet, Charters, Town Council Elections, Capital Relocation, Scandal Trials, Foreign Aid,Justice, Research, Occupation, Achievements, Congress Expansion
+- **Feudal Vassal Chains** (`/feudalvassal`): multi-tier vassalage with cascading tribute
+- **Cabinet & Ministries** (`/cabinet`): Finance, Defense, Foreign Affairs ministers
+- **Town Charters** (`/charter`): custom town constitutions
+- **Town Council Elections** (`/towncouncil`): independent mayoral elections
+- **Capital Relocation** (`/relocatecapital`): move national capital with costs/bonuses
+- **Scandal Trials** (`/scandaltrial`): corruption trials and reputation
+- **Foreign Aid** (`/foreignaid`): send resources to allies
+
+- **Justice/Court System** (`/justice`): file cases, sentence criminals, parole; integrates with exile/scandals
+- **Research & Technology Tree** (`/research`): nation-funded research unlocking military/economic/civic bonuses
+- **Occupation/Assimilation** (`/occupation`): loyalty decay in conquered nations, resistance uprisings, puppet governors
+- **Achievements & Titles** (`/achievements`): milestone rewards and nation titles
+- **Expanded World Congress** (`/congress`): sanctions, peacekeepers, international courts
 ## [1.12.0] — Economy Hooks, Map Bridge, Chronicle Pagination, DiscordSRV, SiegeWar Bridge, Notifications
 
 ### 💰 Economy Hooks (`economy-hooks:` config)
