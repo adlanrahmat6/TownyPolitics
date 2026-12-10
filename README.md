@@ -1,6 +1,6 @@
 # TownyPolitics
 
-TownyPolitics 1.12.0 adds nation-level political systems and server-wide world systems to Towny servers.
+TownyPolitics 1.14.0 adds nation-level political systems and server-wide world systems to Towny servers.
 ---
 
 ##  Overview
@@ -134,6 +134,17 @@ TownyPolitics 1.12.0 adds nation-level political systems and server-wide world s
 | `/zonelaws` | `/zoning` | Set town zoning laws and plot-use restrictions |
 | `/exile` | `/defect` | Exile players or defect to another nation |
 | `/holiday` | `/fest` | Declare national holidays |
+| `/justice` | `/court`, `/trial` | File cases, sentence, and parole criminals |
+| `/research` | `/tech`, `/science` | Research national technologies |
+| `/occupation` | — | Manage occupied nations and puppet governors |
+| `/achievements` | `/titles`, `/milestones` | View nation achievements and titles |
+| `/feudalvassal` | `/feudal`, `/vassalchain` | Manage feudal vassal chains |
+| `/cabinet` | `/ministry`, `/ministries` | Manage national cabinet and ministries |
+| `/charter` | `/constitution` | Create and manage town charters |
+| `/towncouncil` | `/townelection` | Hold town council elections |
+| `/relocatecapital` | `/movecapital` | Relocate the national capital |
+| `/scandaltrial` | `/trial`, `/corruption` | Corruption trials and reputation |
+| `/foreignaid` | `/aid` | Send foreign aid to allied nations |
 | `/townypolitics` | `/tphelp` | List TownyPolitics commands and access administration tools |
 | `/townypolitics admin mapbridge` | — | Reload MapBridge config or rebuild map markers |
 
