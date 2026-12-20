@@ -1,5 +1,41 @@
 # TownyPolitics Changelog
 
+## [1.16.0] — Async Persistence, Unified Hub GUI, Complete Tab-Completion, System Integration, Performance, Confirmation Dialogs, Command Handlers, Config Validation, Schema V3 & Bug Fixes
+
+### ⚡ Performance & Async Storage
+- **Debounced Asynchronous `data.yml` Writer**: Eliminated synchronous main-thread disk writes on every vote, GUI click, and scheduled tick. Changes are now batched asynchronously with atomic file replacement and a synchronous flush on shutdown, backup, and export.
+- **Scheduler & Loop Optimizations**:
+  - Removed duplicate `MapBridge` and `CivilWarManager` instantiations in `TownyPolitics`.
+  - Replaced O(N²) all-nation-pair scans in `TreatyManager.tickTreaties()` with direct O(T) treaty section iteration.
+  - Made `MapBridge` collect Towny world snapshots safely on the main thread before pushing map markers asynchronously, and added clean shutdown task cancellation.
+  - Added expiration ticks for `HolidayManager`, `PropagandaManager`, `ScandalManager`, `ConscriptionManager`, and `PlotManager` rentals.
+
+### 🎨 UX, Hub GUI & Command Confirmations
+- **Unified TownyPolitics Hub GUI (`/townypolitics` / `/tpmenu`)**: Running `/townypolitics` (or `/tpmenu`) as a player now opens a central interactive dashboard with one-click buttons for Ideology, Stability, Laws, Elections, Provinces, World Congress, World Chronicle, and Command Help (`/townypolitics help [page]`).
+- **Complete Tab-Completion (`PoliticsTabCompleter`)**: Added intelligent tab-completion for all 50+ commands, subcommands, dynamic IDs (wonders, embassies, spies, market listings, alliances, trade blocs, propaganda, scandals, holidays, monuments), and online players/nations.
+- **Interactive Confirmations**: Fixed broken confirmation handlers for `/justice sentence`, `/occupation occupy`, `/feudalvassal add`, `/relocatecapital`, and `/scandaltrial`, and added clickable `[CONFIRM]` / `[CANCEL]` Adventure chat buttons with 30-second expiration.
+
+### 🔗 Gameplay & Cross-System Integration
+- **Unified Modifiers**: Wired passive bonuses and penalties from **Holidays**, **Propaganda**, **Scandals**, **National Monuments**, **World Wonders**, **Capital Projects**, **Seasons**, and **Global Events** directly into `StabilityManager` and `PoliticsListener` (combat damage, crop growth, and town/nation upkeep).
+- **Config-Driven Balancing**: Connected previously hardcoded constants in `LawManager`, `ProvinceManager`, `MarketManager`, `PoliticalManager`, and `WorldWonderManager` to `config.yml`.
+
+### 🐛 Bug Fixes & Compatibility
+- **Paper 1.21.* → 26.1.* Compatibility**: Configured Maven `<release>21</release>` bytecode target and migrated deprecated Bukkit string broadcasts/inventory title checks to Paper's Adventure API.
+- **SiegeWarBridge & EconomyHookManager**: Fixed the `"siewar"` config key typo (`"siegewar"`) and replaced invalid `@EventHandler(Object)` signatures with dynamic Bukkit `EventExecutor` registration.
+- **AdminDashboard**: Fixed Adventure `Component` display name matching so all dashboard buttons, page navigation, and emergency actions respond properly.
+- **HolidayManager**: Fixed `DataManager.saveHoliday` not setting `status: ACTIVE` on creation, which previously prevented holidays from activating or granting bonuses.
+- **TransportManager**: Fixed cross-world teleport pads by storing and resolving the target world name instead of teleporting within the player's current world.
+- **ExileManager**: Fixed `exilePlayer` rejecting targets other than the nation leader, and wired `defectPlayer` to transfer the player's Towny town/nation membership.
+- **PlotManager & TownManager**: Fixed townblock sale proceeds not depositing into the town treasury, added automatic rent expiration, and fixed Mayors being blocked from spending town budgets unless also appointed Treasurer.
+- **MarketManager**: Fixed `"sellerName"` vs `"seller-name"` key mismatch when purchasing market listings.
+--- 
+- **Performance**: Staggered scheduler (4 groups × 5s instead of 18 managers × 60s); TownyCache for TownyAPI lookups
+- **Confirmation dialogs**: `/exile`, `/justice sentence`, `/occupation occupy`, `/feudalvassal add`, `/relocatecapital`, `/scandaltrial` now require confirmation
+- **Command handlers**: All previously-unhandled commands now work (`/justice`, `/research`, `/occupation`, `/achievements`, `/feudalvassal`, `/cabinet`, `/charter`, `/towncouncil`, `/relocatecapital`, `/scandaltrial`, `/foreignaid`)
+- **UX**: `/townypolitics` help paginated (12 entries/page via `/townypolitics <page>`)
+- **Stability**: Config validation extended to `discordsrv`, `map-bridge`, `economy-hooks`; Schema versioning bumped to v3 with data migration; `/reload` notifies DiscordBridge + MapBridge
+- **Tests**: MsgTest (4) + ResearchManagerTest (3) added; 12 total tests passing
+
 ## [1.14.0] — Feudal Vassals, Cabinet, Charters, Town Council Elections, Capital Relocation, Scandal Trials, Foreign Aid,Justice, Research, Occupation, Achievements, Congress Expansion
 - **Feudal Vassal Chains** (`/feudalvassal`): multi-tier vassalage with cascading tribute
 - **Cabinet & Ministries** (`/cabinet`): Finance, Defense, Foreign Affairs ministers
